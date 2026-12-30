@@ -1,0 +1,25 @@
+[project]
+name = "stuckwatch"
+version = "0.1.0"
+description = "Replay recorded coding-agent sessions and test when an early 'stuck' warning is worth trusting"
+requires-python = ">=3.12"
+dependencies = ["numpy", "pandas", "pyarrow", "scikit-learn>=1.10"]
+
+[project.scripts]
+stuckwatch = "stuckwatch.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stuckwatch"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["FURB167"]
